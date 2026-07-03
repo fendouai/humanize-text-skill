@@ -52,7 +52,7 @@ Common targets:
 - Protect spans that must not drift: numbers, commands, paths, versions, names, logs, and quotes.
 - Compute `voice.drift` separately from `score`, with concrete pull suggestions.
 - Document **17 pattern categories** in the skill contract.
-- Lock examples and engine behavior with `140 CI checks`.
+- Lock examples and engine behavior with `143 CI checks`.
 
 ## Quick Example
 
@@ -79,12 +79,12 @@ Current locked examples:
 - AI-heavy zh sample: `score = 55`
 - human technical zh sample: `score = 0`
 - formal text against `casual` voice target: `voice.drift = 71`
-- current test suite: `140 CI checks`
+- current test suite: `143 CI checks`
 
 ## Install And Use
 
 ```bash
-git clone https://github.com/fendouai/humanize-text-skill.git
+git clone <this-repository-url> humanize-text-skill
 cd humanize-text-skill
 npm test
 ```
@@ -94,6 +94,21 @@ This repository is usually used as a skill package inside an agent runtime.
 - Claude Code: copy `SKILL.md`, `references/`, and `policy/` into `.claude/skills/humanize-text-skill/`
 - Cursor: use [`cursor-rules/humanize-text-skill.mdc`](./cursor-rules/humanize-text-skill.mdc)
 - Codex / OpenClaw / Hermes: point the tool at the repo root
+
+`policy/` is a required runtime dependency. If you install the skill manually
+and omit that directory, `voiceMode` will fail.
+
+### Install health check
+
+```bash
+node -e "const H=require('./detector/patterns.js'); const r=H.analyzeText('值得注意的是，我们打造了一套方案。', { voiceMode: 'casual' }); console.log({ score: r.score, hasVoice: !!r.voice, drift: r.voice && r.voice.drift });"
+```
+
+Expected:
+
+- `score` is greater than `0`
+- `hasVoice` is `true`
+- `drift` is a number
 
 ## Common Usage Patterns
 

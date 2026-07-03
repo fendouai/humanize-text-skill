@@ -19,6 +19,9 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+const childProcess = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
 
 let Huorengan;
 try {
@@ -182,6 +185,45 @@ test('voice suggestions are language-appropriate (zh gets Chinese connectors)', 
   const connSug = r.voice.suggestions.find((s) => s.kind === 'connectors');
   if (connSug) {
     assert.ok(!/and|but|so/.test(connSug.hint), 'zh connector suggestion leaked English');
+  }
+});
+
+test('zh short technical text does not get artificially extreme voice drift', () => {
+  const text = '今天把连接池上限从 20 调到 100，504 先压下来了。';
+  const r = Huorengan.analyzeText(text, { voiceMode: 'casual' });
+  assert.ok(r.voice, 'voice block should be present');
+  assert.ok(r.voice.drift < 80, `short zh drift should be damped, got ${r.voice.drift}`);
+  assert.equal(r.voice.confidence, 'low', 'single-sentence zh drift should be low-confidence');
+});
+
+test('zh tier2 skips effective-as-metric context', () => {
+  const text = '这次策略有效 100 倍，后面再看在品控方面还有没有回退。';
+  const r = Huorengan.analyzeText(text);
+  const tier2Texts = r.issues.filter((i) => i.type === 'tier2').map((i) => i.text);
+  assert.ok(!tier2Texts.includes('有效'), `metric context should suppress 有效, got ${tier2Texts.join(', ')}`);
+});
+
+test('missing policy voice file fails loudly instead of returning null voice', () => {
+  const repoRoot = path.join(__dirname, '..', '..');
+  const voicePath = path.join(repoRoot, 'policy', 'voice.toml');
+  const backupPath = `${voicePath}.bak-test`;
+  fs.renameSync(voicePath, backupPath);
+  try {
+    let err = null;
+    try {
+      childProcess.execFileSync(
+        process.execPath,
+        ['-e', 'const H=require("./detector/patterns.js"); H.analyzeText("值得注意的是，我们打造了一套方案。", { voiceMode: "casual" });'],
+        { cwd: repoRoot, stdio: 'pipe' }
+      );
+    } catch (e) {
+      err = e;
+    }
+    assert.ok(err, 'missing policy should cause a hard failure');
+    const stderr = String(err.stderr || '') + String(err.stdout || '') + String(err.message || '');
+    assert.match(stderr, /Missing required policy file: .*voice\.toml/, 'error should mention missing voice.toml');
+  } finally {
+    fs.renameSync(backupPath, voicePath);
   }
 });
 

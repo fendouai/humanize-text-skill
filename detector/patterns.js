@@ -60,6 +60,14 @@ function buildV2Defaults(classification, confidence) {
   };
 }
 
+function shouldSkipZhTier2Literal(para, literal) {
+  if (literal !== '有效') return false;
+  return (
+    /有效\s*\d+(?:\.\d+)?(?:倍|%|个|次|x)?/i.test(para) ||
+    /有效(?:解决|降低|提升|缓解|减少|避免|控制|改善)/.test(para)
+  );
+}
+
 // Language router: dispatch to the English or Chinese analyzer based on the
 // dominant script of the text. Mixed text routes by the majority span; the
 // chosen analyzer still runs its shared detectors (fingerprints, stylometry)
@@ -376,7 +384,9 @@ function analyzeEnglish(text, options = {}) {
   // ── Em dash frequency ────────────────────────────────────────
   const emDashCount = (text.match(/—|(?<=\s)--(?=\s|$)|(?<=^|\s)--(?=\s)/gm) || []).length;
   const emDashRate = emDashCount / (wordCount / 1000);
-  if (emDashRate > 1) {
+  const hasTechnicalAnchors = /`[^`]+`|[A-Z_]{2,}=\S+|\/[A-Za-z0-9._-]+|\b\d+(?:\.\d+)?(?:ms|s|MB|GB|%|QPS)\b/.test(text);
+  const emDashThreshold = hasTechnicalAnchors ? 6 : 3;
+  if (emDashRate > 1 && emDashCount >= emDashThreshold) {
     issues.push({ type: 'em-dash', text: `${emDashCount} em dashes in ${wordCount} words`, severity: 'medium', suggestion: 'Replace with commas, periods, or rewrite' });
   }
 
@@ -525,7 +535,9 @@ function analyzeChinese(text, options = {}) {
   for (const para of paragraphs) {
     const found = new Set();
     for (const entry of zhVocab.T2) {
-      if (entry.literal && para.includes(entry.literal)) found.add(entry.literal);
+      if (!entry.literal || !para.includes(entry.literal)) continue;
+      if (shouldSkipZhTier2Literal(para, entry.literal)) continue;
+      found.add(entry.literal);
     }
     if (found.size >= 2) {
       tier2Clusters++;

@@ -61,6 +61,9 @@ console.log(r.score, r.label, r.voice.drift);
 - `voiceMode`: `none` | `casual` | `professional` | `technical` | `warm` | `blunt` | `custom`
 - `sample`: author sample text (for `voiceMode: 'custom'` calibration)
 
+`policy/` is required at runtime. If `policy/voice.toml` is missing, named
+voice modes should throw a clear install error rather than failing silently.
+
 ## Design notes
 
 - **One scorer.** `score` (AI density), `fidelity` (gate, not a score), and

@@ -9,6 +9,9 @@
 - `policy/`
 - `detector/` if you want the local engine available
 
+Do not omit `policy/`. The detector loads `policy/*.toml` at runtime, and
+voice analysis should fail loudly when that directory is missing.
+
 ## Cursor
 
 Use [`../cursor-rules/humanize-text-skill.mdc`](../cursor-rules/humanize-text-skill.mdc).

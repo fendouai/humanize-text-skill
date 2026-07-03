@@ -82,9 +82,10 @@ function calibrateFromSample(sampleText, lang) {
 // Weighted: sentence-length mean is the dominant signal (rhythm is the #1
 // human-vs-AI stylometric cue per aaw's notes), then CV (rhythm spread),
 // then punctuation rate, then connector overlap.
-function computeDrift(detected, target) {
+function computeDrift(detected, target, lang = 'en') {
   if (!target) return { drift: 0, deltas: {} };
   const deltas = {};
+  const lowSignal = detected.sentenceCount < 2;
 
   // Sentence-length mean: relative difference, clamped.
   const targetLen = target.sentence_len_target || 0;
@@ -97,7 +98,9 @@ function computeDrift(detected, target) {
 
   // CV (rhythm spread): absolute difference scaled.
   const targetCv = target.sentence_len_cv || 0;
-  deltas.rhythmCv = targetCv > 0 ? Math.min(100, Math.abs(detected.sentenceLenCv - targetCv) * 200) : 0;
+  deltas.rhythmCv = lowSignal || targetCv <= 0
+    ? 0
+    : Math.min(100, Math.abs(detected.sentenceLenCv - targetCv) * 200);
 
   // Punctuation rate: relative difference (en only meaningful).
   deltas.punctRate = 0; // target rarely specifies; neutral weight
@@ -112,12 +115,18 @@ function computeDrift(detected, target) {
   }
 
   // Weighted sum. Weights reflect stylometric research: length > rhythm > connectors.
-  const drift = Math.round(
+  let drift = Math.round(
     deltas.sentenceLen * 0.45 +
     deltas.rhythmCv * 0.30 +
     deltas.connectors * 0.25
   );
-  return { drift: Math.min(100, drift), deltas };
+
+  // Chinese single-sentence snippets do not contain enough rhythm evidence for
+  // a reliable voice-distance estimate. Keep the signal, but damp it so short
+  // status updates do not look maximally off-target by construction.
+  if (lang === 'zh' && lowSignal) drift = Math.round(drift * 0.65);
+
+  return { drift: Math.min(100, drift), deltas, confidence: lowSignal ? 'low' : 'normal' };
 }
 
 // Produce concrete, actionable pull suggestions. These are what make the
@@ -187,7 +196,12 @@ function analyzeVoice(text, lang, options = {}) {
     target = calibrateFromSample(options.sample, lang);
   } else {
     target = policy.VOICE[voiceMode];
-    if (!target) return null;
+    if (!target) {
+      throw new Error(
+        `Unknown or unavailable voice profile "${voiceMode}". ` +
+        'Check that policy/voice.toml is installed and contains this profile.'
+      );
+    }
   }
 
   const detected = extractFingerprint(text, lang);
@@ -197,12 +211,12 @@ function analyzeVoice(text, lang, options = {}) {
     ...target,
     connector_set: isZh ? (target.connector_set_zh || []) : (target.connector_set_en || target.connector_set || []),
   };
-  const { drift, deltas } = computeDrift(detected, targetWithLang);
+  const { drift, deltas, confidence } = computeDrift(detected, targetWithLang, lang);
   const sentenceSep = isZh ? /[。！？]/ : /[.!?]+/;
   const sentences = text.split(sentenceSep).map((s) => s.trim()).filter((s) => s.length > 1);
   const suggestions = suggestPulls(detected, targetWithLang, sentences, lang);
 
-  return { detected, target: targetWithLang, drift, deltas, suggestions, voiceMode };
+  return { detected, target: targetWithLang, drift, deltas, suggestions, voiceMode, confidence };
 }
 
 module.exports = {

@@ -3,7 +3,7 @@
 ## Quick install
 
 ```bash
-git clone https://github.com/fendouai/humanize-text-skill.git
+git clone <this-repository-url> humanize-text-skill
 cd humanize-text-skill
 npm test
 ```
@@ -19,6 +19,8 @@ cp -R /path/to/humanize-text-skill/references .claude/skills/humanize-text-skill
 cp -R /path/to/humanize-text-skill/policy .claude/skills/humanize-text-skill/
 ```
 
+`policy/` is required. If it is missing, named voice modes should fail fast.
+
 ## Option B: plugin packaging
 
 ```bash
@@ -27,6 +29,12 @@ cp -R /path/to/humanize-text-skill/policy .claude/skills/humanize-text-skill/
 ```
 
 See `plugins/humanize-text-skill/` for the packaged plugin layout.
+
+## Health check
+
+```bash
+node -e "const H=require('./detector/patterns.js'); const r=H.analyzeText('值得注意的是，我们打造了一套方案。', { voiceMode: 'casual' }); console.log({ score: r.score, hasVoice: !!r.voice, drift: r.voice && r.voice.drift });"
+```
 
 ## Usage
 

@@ -14,6 +14,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const REQUIRED_POLICIES = new Set(['scenes.toml', 'tiers.toml', 'matrix.toml', 'voice.toml']);
 
 function parseToml(src) {
   const result = {};
@@ -49,7 +50,15 @@ function parseToml(src) {
 
 function loadPolicy(name) {
   const p = path.join(__dirname, '..', '..', 'policy', name);
-  if (!fs.existsSync(p)) return {};
+  if (!fs.existsSync(p)) {
+    if (REQUIRED_POLICIES.has(name)) {
+      throw new Error(
+        `Missing required policy file: ${p}. ` +
+        'Install the full skill package, including the policy/ directory.'
+      );
+    }
+    return {};
+  }
   return parseToml(fs.readFileSync(p, 'utf8'));
 }
 
