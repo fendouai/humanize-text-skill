@@ -2,13 +2,14 @@
 name: humanize-text-skill
 description: Audit and rewrite Chinese or English content to remove AI tone, then pull it toward a target human voice. Use this skill when asked to remove AI tone, sound human, rewrite naturally, make a draft feel less templated, or match a target voice. Supports detect-only and edit-in-place modes, scene packs, protected spans, and voice profiles.
 version: 0.1.0
-license: MIT
 compatibility: Any AI coding assistant that supports agentskills.io SKILL.md format (Claude Code, Cursor, VS Code Copilot, Hermes, OpenHands) or OpenClaw. No external tools or APIs required.
 metadata:
   tags: writing editing voice quality bilingual
   agentskills_spec: "1.0"
   openclaw:
+    skillKey: humanize-text-skill
     emoji: "\u270D\uFE0F"
+    homepage: https://github.com/lynote-ai/humanize-text-skill
 ---
 
 # humanize-text-skill

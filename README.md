@@ -4,8 +4,8 @@
 
 ### Make AI-written text sound human, not just less AI.
 
-[![CI: detector](https://github.com/fendouai/humanize-text-skill/actions/workflows/detector-test.yml/badge.svg)](https://github.com/fendouai/humanize-text-skill/actions/workflows/detector-test.yml)
-[![CI: sync](https://github.com/fendouai/humanize-text-skill/actions/workflows/plugin-skill-sync.yml/badge.svg)](https://github.com/fendouai/humanize-text-skill/actions/workflows/plugin-skill-sync.yml)
+[![CI: detector](https://github.com/lynote-ai/humanize-text-skill/actions/workflows/detector-test.yml/badge.svg)](https://github.com/lynote-ai/humanize-text-skill/actions/workflows/detector-test.yml)
+[![CI: sync](https://github.com/lynote-ai/humanize-text-skill/actions/workflows/plugin-skill-sync.yml/badge.svg)](https://github.com/lynote-ai/humanize-text-skill/actions/workflows/plugin-skill-sync.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
 
@@ -84,7 +84,7 @@ Current locked examples:
 ## Install And Use
 
 ```bash
-git clone <this-repository-url> humanize-text-skill
+git clone https://github.com/lynote-ai/humanize-text-skill.git
 cd humanize-text-skill
 npm test
 ```
@@ -94,6 +94,23 @@ This repository is usually used as a skill package inside an agent runtime.
 - Claude Code: copy `SKILL.md`, `references/`, and `policy/` into `.claude/skills/humanize-text-skill/`
 - Cursor: use [`cursor-rules/humanize-text-skill.mdc`](./cursor-rules/humanize-text-skill.mdc)
 - Codex / OpenClaw / Hermes: point the tool at the repo root
+
+### ClawHub publish readiness
+
+This repository is prepared for ClawHub upload:
+
+- canonical entry file: `SKILL.md`
+- runtime support files: `detector/`, `references/`, `policy/`
+- publish filter: [`.clawhubignore`](./.clawhubignore)
+
+Suggested publish command:
+
+```bash
+clawhub skill publish . \
+  --slug humanize-text-skill \
+  --name "humanize-text-skill" \
+  --version 0.1.0
+```
 
 `policy/` is a required runtime dependency. If you install the skill manually
 and omit that directory, `voiceMode` will fail.
