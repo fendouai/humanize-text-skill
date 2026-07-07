@@ -84,7 +84,7 @@ Current locked examples:
 ## Install And Use
 
 ```bash
-git clone https://github.com/lynote-ai/humanize-text-skill.git
+git clone https://github.com/fendouai/humanize-text-skill.git
 cd humanize-text-skill
 npm test
 ```

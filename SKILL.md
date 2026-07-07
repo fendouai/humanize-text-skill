@@ -9,7 +9,7 @@ metadata:
   openclaw:
     skillKey: humanize-text-skill
     emoji: "\u270D\uFE0F"
-    homepage: https://github.com/lynote-ai/humanize-text-skill
+    homepage: https://github.com/fendouai/humanize-text-skill
 ---
 
 # humanize-text-skill

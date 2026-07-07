@@ -3,7 +3,7 @@
 ## Quick install
 
 ```bash
-git clone https://github.com/lynote-ai/humanize-text-skill.git
+git clone https://github.com/fendouai/humanize-text-skill.git
 cd humanize-text-skill
 npm test
 ```
@@ -24,7 +24,7 @@ cp -R /path/to/humanize-text-skill/policy .claude/skills/humanize-text-skill/
 ## Option B: plugin packaging
 
 ```bash
-/plugin marketplace add lynote-ai/humanize-text-skill
+/plugin marketplace add fendouai/humanize-text-skill
 /plugin install humanize-text-skill
 ```
 

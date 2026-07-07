@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/lynote-ai/humanize-text-skill.git"
+    "url": "https://github.com/fendouai/humanize-text-skill.git"
   },
   "main": "detector/patterns.js",
   "files": [
