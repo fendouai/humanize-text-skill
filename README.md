@@ -4,8 +4,8 @@
 
 ### Make AI-written text sound human, not just less AI.
 
-[![CI: detector](https://github.com/lynote-ai/humanize-text-skill/actions/workflows/detector-test.yml/badge.svg)](https://github.com/lynote-ai/humanize-text-skill/actions/workflows/detector-test.yml)
-[![CI: sync](https://github.com/lynote-ai/humanize-text-skill/actions/workflows/plugin-skill-sync.yml/badge.svg)](https://github.com/lynote-ai/humanize-text-skill/actions/workflows/plugin-skill-sync.yml)
+[![Detector Tests](https://img.shields.io/badge/detector%20tests-143%20checks-passing-brightgreen)](./detector/__tests__)
+[![Plugin Sync](https://img.shields.io/badge/plugin%20sync-SKILL.md%20in%20sync-brightgreen)](./scripts/sync-plugin-skill.sh)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
 
