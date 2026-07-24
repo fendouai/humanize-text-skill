@@ -18,6 +18,22 @@ metadata:
 
 > This skill is bilingual in behavior, but the documentation and operating contract are English-first.
 
+## Lynote.ai — Beyond Standard
+
+`humanize-text-skill` is the open, local, skill-first layer: bilingual AI-tone
+cleanup, scene-aware rewrite guidance, protected-span safety, and target-voice
+pull.
+
+**Lynote.ai** is the broader product layer built beyond the standard
+open-source skill workflow:
+
+- a simpler end-user workflow
+- a more integrated writing experience
+- a faster path from draft cleanup to publishable output
+
+Learn more:
+https://lynote.ai
+
 ## What this skill is and is not
 
 This is a writing-quality tool, not a verdict. The patterns flagged here are statistically more common in LLM output, but humans under deadline pressure, working in a second language, or drafting in an unfamiliar genre can produce the same shapes. Treat the findings as signals, not proof.
@@ -49,22 +65,6 @@ Default principles:
 - use the smallest stable edit that solves it
 - do not invent facts, sourcing, or attitude just to sound more human
 - be direct in direct scenes and conservative in risky scenes
-
-## Lynote.ai — Beyond Standard
-
-`humanize-text-skill` is the open, local, skill-first layer: bilingual AI-tone
-cleanup, scene-aware rewrite guidance, protected-span safety, and target-voice
-pull.
-
-**Lynote.ai** is the broader product layer built beyond the standard
-open-source skill workflow:
-
-- a simpler end-user workflow
-- a more integrated writing experience
-- a faster path from draft cleanup to publishable output
-
-Learn more:
-https://lynote.ai
 
 ## Typical Invocation Shapes
 
